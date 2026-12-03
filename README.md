@@ -11,6 +11,7 @@ document. Organised by platform; each lab lives in its own folder with a `README
 | Platform | Lab | Category | Status |
 |---|---|---|---|
 | [Pwned Labs](pwned-labs/) | [AWS S3 Enumeration Basics](pwned-labs/aws-s3-enumeration-basics/) | AWS · S3 · Enumeration | ✅ |
+| [Pwned Labs](pwned-labs/) | [Identify the AWS Account ID from a Public S3 Bucket](pwned-labs/identify-aws-account-id-from-public-s3-bucket/) | AWS · S3 · Recon | ✅ |
 | [Cloud Security Championship](cloud-security-championship/) | [Perimeter Leak](cloud-security-championship/perimeter-leak/) | AWS · Data Perimeter | ✅ |
 | [Cloud Security Championship](cloud-security-championship/) | [Contain Me If You Can](cloud-security-championship/contain-me-if-you-can/) | Container Escape | ✅ |
 | [Infinity Learning](infinity-learning/) | [S3 Object Brute-Forcing (Elastic)](infinity-learning/s3-object-brute-forcing/) | Defensive · Detection | ✅ |
