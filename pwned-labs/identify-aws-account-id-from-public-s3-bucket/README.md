@@ -59,14 +59,28 @@ An error occurred (IncorrectState) when calling the CreateVolume operation:
 Snapshot is in invalid state - error
 ```
 
-Dead end after dead end — public snapshots you can't `ListSnapshotBlocks`, copied snapshots stuck in an
-error state, volumes that won't build. **The EC2 snapshots are a decoy.** The intended solution never
-touches EC2 at all.
+Some snapshots were simply un-dumpable. But I wasn't about to quit — I kept copying until **one finally built
+a clean volume**, and then I went the whole way: spun up an instance, attached the dumped volume, mounted it,
+and started grepping the filesystem for anything that looked like a secret.
+
+```console
+# the one that actually worked: copy -> build volume -> attach to a running instance
+$ aws ec2 create-volume --snapshot-id snap-063e77bc260a7f1ae --availability-zone us-east-1a --volume-type gp3
+$ aws ec2 attach-volume --volume-id vol-0cb4e95f4b19e7210 --instance-id i-03cc0e464801a9930 --device /dev/sdd
+# then: ssh in, mount /dev/xvdd, and spend hours...
+#   grep -ri 'password\|secret\|aws_access_key\|AKIA\|flag' /mnt/dump
+#   find /mnt/dump -name '*.env' -o -name 'credentials' -o -name '*.pem' ...
+```
+
+I spent **hours** combing that mounted volume for a hidden credential or flag. There was nothing — the
+filesystem held no secret the lab wanted. **The EC2 snapshots are a decoy** from start to finish; the
+intended solution never touches EC2 at all.
 
 > 🕳️ **Rabbit hole (the honest part):** given "an EC2 + credentials", dumping a snapshot is a perfectly
-> reasonable idea — it's a real technique. But I committed to it *before confirming the host even exposed a
-> service worth attacking*. I burned hours in `dsnap` tracebacks when the actual door was a web page on port
-> 80. Recon first, commit second.
+> reasonable idea — it's a real technique, and I ran it to completion: copied a snapshot, built a volume,
+> attached it to an instance, mounted it, and grepped for secrets for hours. All of it wasted, because I
+> committed to the technique *before confirming the host even exposed a service worth attacking*. The actual
+> door was a web page on port 80 the whole time. Recon first, commit second.
 
 ---
 
